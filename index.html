@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olena — Frontend Developer · Portfolio</title>
+  <meta name="description" content="Selected projects: CRM and ERP systems, a client portal, a Telegram crypto wallet Mini App, a game landing page and a full-stack warehouse system.">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      --bg: #f7f7f5; --surface: #ffffff; --text: #18181b; --muted: #5f6068; --line: #e4e4e0;
+      --accent: #3b5bdb; --accent-soft: #edf1ff; --tag: #f0f0ec;
+      --radius: 14px; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113; --surface: #19191c; --text: #ececef; --muted: #a0a0aa; --line: #2a2a2f;
+        --accent: #8ea4ff; --accent-soft: #1e2440; --tag: #232328;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.25);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header.hero { padding: 88px 0 56px; }
+    .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+    h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 18px; }
+    .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 28px; }
+    .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+      font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--text); background: var(--surface);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #0d0f1a; } }
+
+    section { padding: 28px 0 56px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+    h2 { font-size: 24px; letter-spacing: -.01em; margin: 0; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--tag); border-bottom: 1px solid var(--line); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .4s ease; }
+    .card:hover .shot img { transform: scale(1.025); }
+    .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
+    h3 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
+    .body p { margin: 0; color: var(--muted); font-size: 15px; }
+    ul.points { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+    ul.points li { margin: 2px 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+    .tags span { font-size: 12.5px; background: var(--tag); color: var(--text); padding: 3px 10px; border-radius: 999px; }
+    .links { display: flex; gap: 18px; font-weight: 600; font-size: 15px; }
+
+    /* Featured */
+    .shot.phone { background: linear-gradient(135deg, #1c2333, #2b3550); }
+    .shot.phone img { object-fit: contain; padding: 18px 0; }
+    .featured .shot img { object-position: left top; }
+    .featured { display: grid; grid-template-columns: 1.25fr 1fr; }
+    .featured .shot { aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); min-height: 100%; }
+    .featured .body { padding: 28px 30px; }
+    .featured h3 { font-size: 26px; }
+    .badge { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .pair-note { grid-column: 1 / -1; margin: -4px 0 0; font-size: 14px; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      header.hero { padding: 56px 0 36px; }
+      .featured { grid-template-columns: 1fr; }
+      .featured .shot { border-right: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; }
+      .grid { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Olena — Frontend Developer</h1>
+    <p class="lead">React developer building business software: CRM and ERP systems, client portals, Telegram Mini Apps and marketing sites. Every project below has a live demo you can open and use.</p>
+    <div class="hero-links">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="https://github.com/lenatardis" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="projects">
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Pet project</h2>
+        <p>Full-stack, designed and built end to end</p>
+      </div>
+
+      <article class="card featured">
+        <a class="shot" href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">
+          <img src="assets/shots/warehouse.webp" alt="Warehouse Studio dashboard" loading="lazy">
+        </a>
+        <div class="body">
+          <span class="badge">Full-stack · Live on Vercel</span>
+          <h3>Warehouse Studio</h3>
+          <p>Warehouse software for a pharmacy distributor: stock by cell and lot, expiry dates and cold chain, supplier receipts and payments, transfers between two warehouses, and an audit trail of every change.</p>
+          <ul class="points">
+            <li>Stock as an append-only ledger in Postgres transactions with row locks</li>
+            <li>FEFO picking and cold-chain rules enforced on the server</li>
+            <li>Catalogue checked against Ukraine's State Register of Medicines (~14,600 records)</li>
+            <li>AI assistant: function calling over live data plus vector search</li>
+            <li>Unit, database and browser tests in CI; UA / EN</li>
+          </ul>
+          <div class="tags">
+            <span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL (Neon)</span><span>Tailwind</span><span>Vitest</span><span>Playwright</span>
+          </div>
+          <div class="links">
+            <a href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">Live demo →</a>
+            <a href="https://github.com/lenatardis/warehouse-studio" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Commercial projects</h2>
+        <p>Frontends from client work, restored as working demos</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <a class="shot" href="https://lenatardis.github.io/ego_CRM_local/" target="_blank" rel="noopener">
+            <img src="assets/shots/ego-crm.webp" alt="Ego CRM order status page with AI assistant" loading="lazy">
+          </a>
+          <div class="body">
+            <p class="kicker">CRM · Bedding manufacturer</p>
+            <h3>Ego CRM</h3>
+            <p>Order management: customers, a price calculator for bedding sets, bills and online payment, Nova Poshta waybills, and an AI assistant that answers from the app's data.</p>
+            <div class="tags"><span>React 18</span><span>Redux Toolkit</span><span>React Router</span><span>i18next</span><span>MSW</span><span>TypeScript</span></div>
+            <div class="links">
+              <a href="https://lenatardis.github.io/ego_CRM_local/" target="_blank" rel="noopener">Live demo →</a>
+              <a href="https://github.com/lenatardis/ego_CRM_local" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="shot" href="https://lenatardis.github.io/ego_ERP_local/" target="_blank" rel="noopener">
+            <img src="assets/shots/ego-erp.webp" alt="Ego ERP production stages page" loading="lazy">
+          </a>
+          <div class="body">
+            <p class="kicker">ERP · Bedding manufacturer</p>
+            <h3>Ego ERP</h3>
+            <p>Admin panel with six roles: warehouse and fabric arrivals, catalogue and prices, production from cutting to packing, and accounting that matches payments to CRM orders.</p>
+            <div class="tags"><span>React 19</span><span>Vite</span><span>Redux Toolkit</span><span>MUI</span><span>i18next</span><span>MSW</span></div>
+            <div class="links">
+              <a href="https://lenatardis.github.io/ego_ERP_local/" target="_blank" rel="noopener">Live demo →</a>
+              <a href="https://github.com/lenatardis/ego_ERP_local" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <p class="pair-note">The CRM and ERP share one data layer: finish a production stage in the ERP and the order moves on in the CRM. The original backend was shut down, so both now run with a mocked API in the browser (~120 endpoints).</p>
+
+        <article class="card">
+          <a class="shot" href="https://lenatardis.github.io/nexxess_demo/" target="_blank" rel="noopener">
+            <img src="assets/shots/nexxess.webp" alt="Nexxess client portal, trust process page" loading="lazy">
+          </a>
+          <div class="body">
+            <p class="kicker">Client portal · Trust marketplace</p>
+            <h3>Nexxess Client Portal</h3>
+            <p>Customers follow their trust setup stage by stage, buy service packages, view invoices (PDF generated in the browser) and files, and chat with their consultant. Two-step login and Google sign-in.</p>
+            <div class="tags"><span>React 19</span><span>Redux Toolkit</span><span>MUI 6</span><span>react-hook-form</span><span>yup</span><span>SCSS modules</span><span>MSW</span></div>
+            <div class="links">
+              <a href="https://lenatardis.github.io/nexxess_demo/" target="_blank" rel="noopener">Live demo →</a>
+              <a href="https://github.com/lenatardis/nexxess_demo" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="shot phone" href="https://lenatardis.github.io/wallet-bot-demo/" target="_blank" rel="noopener">
+            <img src="assets/shots/wallet.webp" alt="Crypto wallet Telegram Mini App main screen" loading="lazy">
+          </a>
+          <div class="body">
+            <p class="kicker">Telegram Mini App · Crypto</p>
+            <h3>Wallet Bot</h3>
+            <p>A crypto wallet inside Telegram: balances, deposits with QR codes, withdrawals with 2FA, coin exchange and spot trading with market and limit orders. Browser version of the Mini App.</p>
+            <div class="tags"><span>React 18</span><span>Redux Toolkit</span><span>React Router 7</span><span>SCSS modules</span><span>MUI</span><span>Vite</span><span>Vitest</span></div>
+            <div class="links">
+              <a href="https://lenatardis.github.io/wallet-bot-demo/" target="_blank" rel="noopener">Live demo →</a>
+              <a href="https://github.com/lenatardis/wallet-bot-demo" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="shot" href="https://lenatardis.github.io/FightOn/" target="_blank" rel="noopener">
+            <img src="assets/shots/fighton.webp" alt="FightON landing page hero" loading="lazy">
+          </a>
+          <div class="body">
+            <p class="kicker">Landing page · Telegram game</p>
+            <h3>FightON</h3>
+            <p>Animated marketing landing for a Telegram game with a TON-based economy: scroll-driven scenes, character cards and an optimized SVG asset pipeline.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GSAP + ScrollTrigger</span><span>SVGO</span></div>
+            <div class="links">
+              <a href="https://lenatardis.github.io/FightOn/" target="_blank" rel="noopener">Live site →</a>
+              <a href="https://github.com/lenatardis/FightOn" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="shot" href="https://karyer.com.ua/" target="_blank" rel="noopener">
+            <img src="assets/shots/karyer.webp" alt="Novosyniavskyi crushed stone plant website" loading="lazy">
+          </a>
+          <div class="body">
+            <p class="kicker">Corporate website · Production</p>
+            <h3>Novosyniavskyi Crushed Stone Plant</h3>
+            <p>Website for a granite quarry: product catalogue of crushed stone and sand, delivery across Ukraine, a material calculator and certification pages.</p>
+            <div class="tags"><span>HTML</span><span>SCSS</span><span>JavaScript</span><span>WordPress</span></div>
+            <div class="links">
+              <a href="https://karyer.com.ua/" target="_blank" rel="noopener">Live site →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Olena</span>
+    <span>Demo data in all projects is fictional.</span>
+  </div>
+</footer>
+
+</body>
+</html>
