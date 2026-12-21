@@ -75,12 +75,13 @@
     .badge.live { color: var(--live); background: var(--live-soft); }
 
     /* Wide card: image beside text */
-    .featured { display: grid; grid-template-columns: 1.25fr 1fr; }
-    .featured .shot { aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); min-height: 100%; }
-    .featured .shot img { object-position: left top; }
+    .featured { display: grid; grid-template-columns: 1.25fr 1fr; align-items: start; }
     .featured.flip { grid-template-columns: 1fr 1.25fr; }
-    .featured.flip .shot { order: 2; border-right: 0; border-left: 1px solid var(--line); }
-    .featured .body { padding: 26px 28px; }
+    .featured.flip .media { order: 2; }
+    .media { padding: 28px 0 28px 28px; display: flex; flex-direction: column; gap: 20px; }
+    .featured.flip .media { padding: 28px 28px 28px 0; }
+    .media .shot { border: 1px solid var(--line); border-radius: 10px; }
+    .featured .body { padding: 28px; }
     .featured h3 { font-size: 24px; }
 
     /* Ego block */
@@ -94,7 +95,7 @@
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
     .dot.crm { background: #b9a6d9; } .dot.erp { background: #9cc3a9; margin-left: 8px; }
     .stack { display: grid; gap: 24px; }
-    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 28px 26px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .gallery figure { margin: 0; }
     .gallery a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--tag); }
     .gallery a.tall { background: linear-gradient(135deg, #2b2140, #3d3157); }
@@ -115,9 +116,9 @@
     @media (max-width: 860px) {
       header.hero { padding: 56px 0 32px; }
       .featured, .featured.flip { grid-template-columns: 1fr; }
-      .featured .shot, .featured.flip .shot { order: 0; border: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; }
+      .featured.flip .media { order: 0; }
+      .media, .featured.flip .media { padding: 22px 22px 0; }
       .featured .body { padding: 20px 22px 22px; }
-      .gallery { padding: 0 22px 22px; }
       .grid { grid-template-columns: 1fr; }
       .section-head { flex-direction: column; gap: 4px; }
     }
@@ -165,9 +166,16 @@
       <div class="stack">
         <article class="card">
           <div class="featured">
+            <div class="media">
             <a class="shot" href="https://lenatardis.github.io/ego_CRM_local/" target="_blank" rel="noopener">
               <img src="assets/shots/ego-crm.webp" alt="Ego CRM order status page with the AI assistant" loading="lazy">
             </a>
+            <div class="gallery">
+            <figure><a href="assets/shots/crm-orders.webp" target="_blank"><img src="assets/shots/crm-orders.webp" alt="CRM order list" loading="lazy"></a><figcaption>Order list</figcaption></figure>
+            <figure><a href="assets/shots/crm-calculator.webp" target="_blank"><img src="assets/shots/crm-calculator.webp" alt="Bedding set price calculator" loading="lazy"></a><figcaption>Bedding set calculator</figcaption></figure>
+            <figure><a class="tall" href="assets/shots/crm-phone.webp" target="_blank"><img src="assets/shots/crm-phone.webp" alt="CRM cart on a phone" loading="lazy"></a><figcaption>On a phone</figcaption></figure>
+          </div>
+          </div>
             <div class="body">
               <div class="head-row"><p class="kicker">CRM · Orders and sales</p><span class="badge">Demo</span></div>
               <h3>Ego CRM</h3>
@@ -186,18 +194,20 @@
               </div>
             </div>
           </div>
-          <div class="gallery">
-            <figure><a href="assets/shots/crm-orders.webp" target="_blank"><img src="assets/shots/crm-orders.webp" alt="CRM order list" loading="lazy"></a><figcaption>Order list</figcaption></figure>
-            <figure><a href="assets/shots/crm-calculator.webp" target="_blank"><img src="assets/shots/crm-calculator.webp" alt="Bedding set price calculator" loading="lazy"></a><figcaption>Bedding set calculator</figcaption></figure>
-            <figure><a class="tall" href="assets/shots/crm-phone.webp" target="_blank"><img src="assets/shots/crm-phone.webp" alt="CRM cart on a phone" loading="lazy"></a><figcaption>On a phone</figcaption></figure>
-          </div>
-        </article>
+          </article>
 
         <article class="card">
           <div class="featured flip">
+            <div class="media">
             <a class="shot" href="https://lenatardis.github.io/ego_ERP_local/" target="_blank" rel="noopener">
               <img src="assets/shots/ego-erp.webp" alt="Ego ERP cutter's production queue" loading="lazy">
             </a>
+            <div class="gallery">
+            <figure><a href="assets/shots/erp-fabrics.webp" target="_blank"><img src="assets/shots/erp-fabrics.webp" alt="Fabrics in stock" loading="lazy"></a><figcaption>Fabric stock with locations</figcaption></figure>
+            <figure><a href="assets/shots/erp-crm-payments.webp" target="_blank"><img src="assets/shots/erp-crm-payments.webp" alt="CRM payments to approve" loading="lazy"></a><figcaption>CRM payments to approve</figcaption></figure>
+            <figure><a class="tall" href="assets/shots/erp-phone.webp" target="_blank"><img src="assets/shots/erp-phone.webp" alt="Packer's queue on a phone" loading="lazy"></a><figcaption>Packer's queue on a phone</figcaption></figure>
+          </div>
+          </div>
             <div class="body">
               <div class="head-row"><p class="kicker">ERP · Warehouse, production, accounting</p><span class="badge">Demo</span></div>
               <h3>Ego ERP</h3>
@@ -216,12 +226,7 @@
               </div>
             </div>
           </div>
-          <div class="gallery">
-            <figure><a href="assets/shots/erp-fabrics.webp" target="_blank"><img src="assets/shots/erp-fabrics.webp" alt="Fabrics in stock" loading="lazy"></a><figcaption>Fabric stock with locations</figcaption></figure>
-            <figure><a href="assets/shots/erp-crm-payments.webp" target="_blank"><img src="assets/shots/erp-crm-payments.webp" alt="CRM payments to approve" loading="lazy"></a><figcaption>CRM payments to approve</figcaption></figure>
-            <figure><a class="tall" href="assets/shots/erp-phone.webp" target="_blank"><img src="assets/shots/erp-phone.webp" alt="Packer's queue on a phone" loading="lazy"></a><figcaption>Packer's queue on a phone</figcaption></figure>
-          </div>
-        </article>
+          </article>
       </div>
 
       <div class="facts">
@@ -318,9 +323,11 @@
 
       <article class="card">
         <div class="featured">
-          <a class="shot" href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">
+          <div class="media">
+            <a class="shot" href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">
             <img src="assets/shots/warehouse.webp" alt="Warehouse Studio dashboard" loading="lazy">
           </a>
+          </div>
           <div class="body">
             <div class="head-row"><p class="kicker">Full-stack · Pharmacy warehouse</p><span class="badge live">Live on Vercel</span></div>
             <h3>Warehouse Studio</h3>
