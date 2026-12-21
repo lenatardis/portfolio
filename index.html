@@ -3,19 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Olena — Frontend Developer · Portfolio</title>
-  <meta name="description" content="Selected projects: CRM and ERP systems, a client portal, a Telegram crypto wallet Mini App, a game landing page and a full-stack warehouse system.">
+  <title>Olena, Frontend Developer · Portfolio</title>
+  <meta name="description" content="Selected projects: CRM and ERP systems for a manufacturer, a client portal, a Telegram crypto wallet Mini App, websites and a full-stack warehouse system.">
   <meta name="color-scheme" content="light dark">
   <style>
     :root {
       --bg: #f7f7f5; --surface: #ffffff; --text: #18181b; --muted: #5f6068; --line: #e4e4e0;
       --accent: #3b5bdb; --accent-soft: #edf1ff; --tag: #f0f0ec;
+      --live: #1f7a4d; --live-soft: #e6f4ec;
       --radius: 14px; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.06);
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #111113; --surface: #19191c; --text: #ececef; --muted: #a0a0aa; --line: #2a2a2f;
         --accent: #8ea4ff; --accent-soft: #1e2440; --tag: #232328;
+        --live: #6fd3a0; --live-soft: #16301f;
         --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.25);
       }
     }
@@ -30,7 +32,7 @@
     a:hover { text-decoration: underline; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    header.hero { padding: 88px 0 56px; }
+    header.hero { padding: 88px 0 48px; }
     .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
     h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 18px; }
     .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 28px; }
@@ -47,6 +49,7 @@
     .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
     h2 { font-size: 24px; letter-spacing: -.01em; margin: 0; }
     .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
+    .intro { font-size: 17px; color: var(--muted); max-width: 820px; margin: 0 0 20px; }
 
     .card {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -55,39 +58,70 @@
     .shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--tag); border-bottom: 1px solid var(--line); }
     .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .4s ease; }
     .card:hover .shot img { transform: scale(1.025); }
+    .shot.phone { background: linear-gradient(135deg, #1c2333, #2b3550); }
+    .shot.phone img { object-fit: contain; padding: 18px 0; }
     .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
     .kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
     h3 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
     .body p { margin: 0; color: var(--muted); font-size: 15px; }
     ul.points { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
-    ul.points li { margin: 2px 0; }
+    ul.points li { margin: 3px 0; }
+    ul.points b { color: var(--text); font-weight: 600; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
     .tags span { font-size: 12.5px; background: var(--tag); color: var(--text); padding: 3px 10px; border-radius: 999px; }
-    .links { display: flex; gap: 18px; font-weight: 600; font-size: 15px; }
+    .links { display: flex; gap: 18px; font-weight: 600; font-size: 15px; flex-wrap: wrap; }
+    .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; color: var(--accent); background: var(--accent-soft); }
+    .badge.live { color: var(--live); background: var(--live-soft); }
 
-    /* Featured */
-    .shot.phone { background: linear-gradient(135deg, #1c2333, #2b3550); }
-    .shot.phone img { object-fit: contain; padding: 18px 0; }
-    .featured .shot img { object-position: left top; }
+    /* Wide card: image beside text */
     .featured { display: grid; grid-template-columns: 1.25fr 1fr; }
     .featured .shot { aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); min-height: 100%; }
-    .featured .body { padding: 28px 30px; }
-    .featured h3 { font-size: 26px; }
-    .badge { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    .featured .shot img { object-position: left top; }
+    .featured.flip { grid-template-columns: 1fr 1.25fr; }
+    .featured.flip .shot { order: 2; border-right: 0; border-left: 1px solid var(--line); }
+    .featured .body { padding: 26px 28px; }
+    .featured h3 { font-size: 24px; }
+
+    /* Ego block */
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; font-size: 14px; }
+    .flow li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+    .flow li.crm { border-color: #c9b8e6; background: #f3eefb; color: #3f2a66; }
+    .flow li.erp { border-color: #b4d8c0; background: #ebf6ef; color: #1f5135; }
+    .flow .arrow { border: 0; background: none; padding: 0; color: var(--muted); }
+    .flow .legend { border: 0; background: none; padding: 0 0 0 8px; color: var(--muted); font-size: 13px; }
+    .legend-line { margin: 0 0 8px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot.crm { background: #b9a6d9; } .dot.erp { background: #9cc3a9; margin-left: 8px; }
+    .stack { display: grid; gap: 24px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 28px 26px; }
+    .gallery figure { margin: 0; }
+    .gallery a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--tag); }
+    .gallery a.tall { background: linear-gradient(135deg, #2b2140, #3d3157); }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .gallery a.tall img { object-fit: contain; padding: 6px 0; }
+    .gallery figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+    .fact { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .fact h4 { margin: 0 0 6px; font-size: 15px; }
+    .fact p { margin: 0; font-size: 14px; color: var(--muted); }
 
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .pair-note { grid-column: 1 / -1; margin: -4px 0 0; font-size: 14px; color: var(--muted); }
 
     footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
+    @media (max-width: 960px) { .facts { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 860px) {
-      header.hero { padding: 56px 0 36px; }
-      .featured { grid-template-columns: 1fr; }
-      .featured .shot { border-right: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; }
+      header.hero { padding: 56px 0 32px; }
+      .featured, .featured.flip { grid-template-columns: 1fr; }
+      .featured .shot, .featured.flip .shot { order: 0; border: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; }
+      .featured .body { padding: 20px 22px 22px; }
+      .gallery { padding: 0 22px 22px; }
       .grid { grid-template-columns: 1fr; }
       .section-head { flex-direction: column; gap: 4px; }
     }
+    @media (max-width: 520px) { .facts { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -95,99 +129,125 @@
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">Portfolio</p>
-    <h1>Olena — Frontend Developer</h1>
-    <p class="lead">React developer building business software: CRM and ERP systems, client portals, Telegram Mini Apps and marketing sites. Every project below has a live demo you can open and use.</p>
+    <h1>Olena, Frontend Developer</h1>
+    <p class="lead">React developer building business software: CRM and ERP systems, client portals, Telegram Mini Apps and websites. Every project below opens in the browser, either as a live site or as a working demo.</p>
     <div class="hero-links">
-      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn primary" href="#ego">View projects</a>
       <a class="btn" href="https://github.com/lenatardis" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </header>
 
-<main id="projects">
+<main>
 
-  <section>
+  <!-- Main commercial project -->
+  <section id="ego">
     <div class="wrap">
       <div class="section-head">
-        <h2>Pet project</h2>
-        <p>Full-stack, designed and built end to end</p>
+        <h2>Ego Textile: CRM and ERP</h2>
+        <p>Main commercial project · two linked apps for a bedding manufacturer</p>
       </div>
 
-      <article class="card featured">
-        <a class="shot" href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">
-          <img src="assets/shots/warehouse.webp" alt="Warehouse Studio dashboard" loading="lazy">
-        </a>
-        <div class="body">
-          <span class="badge">Full-stack · Live on Vercel</span>
-          <h3>Warehouse Studio</h3>
-          <p>Warehouse software for a pharmacy distributor: stock by cell and lot, expiry dates and cold chain, supplier receipts and payments, transfers between two warehouses, and an audit trail of every change.</p>
-          <ul class="points">
-            <li>Stock as an append-only ledger in Postgres transactions with row locks</li>
-            <li>FEFO picking and cold-chain rules enforced on the server</li>
-            <li>Catalogue checked against Ukraine's State Register of Medicines (~14,600 records)</li>
-            <li>AI assistant: function calling over live data plus vector search</li>
-            <li>Unit, database and browser tests in CI; UA / EN</li>
-          </ul>
-          <div class="tags">
-            <span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL (Neon)</span><span>Tailwind</span><span>Vitest</span><span>Playwright</span>
+      <p class="intro">Two connected systems that run a bedding manufacturer's business. The CRM is where managers take orders and get paid; the ERP is where the warehouse, production and accounting staff do their work. What happens in one app shows up in the other, so an order can be followed from the first call to shipping.</p>
+
+      <p class="legend-line"><span class="dot crm"></span>CRM <span class="dot erp"></span>ERP</p>
+      <ul class="flow" aria-label="How an order moves between the CRM and the ERP">
+        <li class="crm">Order and price</li><li class="arrow">→</li>
+        <li class="crm">Bills and payment</li><li class="arrow">→</li>
+        <li class="erp">Payment approved</li><li class="arrow">→</li>
+        <li class="erp">Cutting</li><li class="arrow">→</li>
+        <li class="erp">Sewing</li><li class="arrow">→</li>
+        <li class="erp">Packing</li><li class="arrow">→</li>
+        <li class="crm">Nova Poshta waybill</li>
+        
+      </ul>
+
+      <div class="stack">
+        <article class="card">
+          <div class="featured">
+            <a class="shot" href="https://lenatardis.github.io/ego_CRM_local/" target="_blank" rel="noopener">
+              <img src="assets/shots/ego-crm.webp" alt="Ego CRM order status page with the AI assistant" loading="lazy">
+            </a>
+            <div class="body">
+              <div class="head-row"><p class="kicker">CRM · Orders and sales</p><span class="badge">Demo</span></div>
+              <h3>Ego CRM</h3>
+              <p>Order management for the sales managers, with a customer-facing order page.</p>
+              <ul class="points">
+                <li><b>Orders:</b> lists of my, all, recent and favourite orders, customers and order sources</li>
+                <li><b>Price calculator:</b> builds a bedding set from fabric, size, variant, components and options; the price comes from the source's price list</li>
+                <li><b>Payments:</b> bills and discounts; the customer pays online or uploads a receipt, the manager confirms</li>
+                <li><b>Delivery:</b> Nova Poshta waybills with print, on real directory data (30 cities, 1,668 branches)</li>
+                <li><b>AI assistant</b> that answers questions about orders from the app's own data</li>
+              </ul>
+              <div class="tags"><span>React 18</span><span>Redux Toolkit</span><span>React Router</span><span>i18next</span><span>MSW</span><span>TypeScript</span></div>
+              <div class="links">
+                <a href="https://lenatardis.github.io/ego_CRM_local/" target="_blank" rel="noopener">Live demo →</a>
+                <a href="https://github.com/lenatardis/ego_CRM_local" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
           </div>
-          <div class="links">
-            <a href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">Live demo →</a>
-            <a href="https://github.com/lenatardis/warehouse-studio" target="_blank" rel="noopener">Code</a>
+          <div class="gallery">
+            <figure><a href="assets/shots/crm-orders.webp" target="_blank"><img src="assets/shots/crm-orders.webp" alt="CRM order list" loading="lazy"></a><figcaption>Order list</figcaption></figure>
+            <figure><a href="assets/shots/crm-calculator.webp" target="_blank"><img src="assets/shots/crm-calculator.webp" alt="Bedding set price calculator" loading="lazy"></a><figcaption>Bedding set calculator</figcaption></figure>
+            <figure><a class="tall" href="assets/shots/crm-phone.webp" target="_blank"><img src="assets/shots/crm-phone.webp" alt="CRM cart on a phone" loading="lazy"></a><figcaption>On a phone</figcaption></figure>
           </div>
-        </div>
-      </article>
+        </article>
+
+        <article class="card">
+          <div class="featured flip">
+            <a class="shot" href="https://lenatardis.github.io/ego_ERP_local/" target="_blank" rel="noopener">
+              <img src="assets/shots/ego-erp.webp" alt="Ego ERP cutter's production queue" loading="lazy">
+            </a>
+            <div class="body">
+              <div class="head-row"><p class="kicker">ERP · Warehouse, production, accounting</p><span class="badge">Demo</span></div>
+              <h3>Ego ERP</h3>
+              <p>Admin panel with six roles: administrator, accountant, storekeeper, cutter, seamstress and packer. Each role has its own menu and work queue.</p>
+              <ul class="points">
+                <li><b>Warehouse:</b> fabric arrivals, rolls and metres per fabric with rack and cell</li>
+                <li><b>Production:</b> queues from cutting to sewing to packing, with photos, contents and barcodes; every stage moves the CRM order on</li>
+                <li><b>Accounting:</b> approve customer receipts, match bank payments to bills (the ERP suggests matches)</li>
+                <li><b>Catalogue and prices:</b> a price change is charged by the CRM calculator at once</li>
+                <li><b>AI assistant</b> that answers within the logged-in role's pages</li>
+              </ul>
+              <div class="tags"><span>React 19</span><span>Vite</span><span>Redux Toolkit</span><span>MUI</span><span>React Router</span><span>i18next</span><span>MSW</span></div>
+              <div class="links">
+                <a href="https://lenatardis.github.io/ego_ERP_local/" target="_blank" rel="noopener">Live demo →</a>
+                <a href="https://github.com/lenatardis/ego_ERP_local" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </div>
+          <div class="gallery">
+            <figure><a href="assets/shots/erp-fabrics.webp" target="_blank"><img src="assets/shots/erp-fabrics.webp" alt="Fabrics in stock" loading="lazy"></a><figcaption>Fabric stock with locations</figcaption></figure>
+            <figure><a href="assets/shots/erp-crm-payments.webp" target="_blank"><img src="assets/shots/erp-crm-payments.webp" alt="CRM payments to approve" loading="lazy"></a><figcaption>CRM payments to approve</figcaption></figure>
+            <figure><a class="tall" href="assets/shots/erp-phone.webp" target="_blank"><img src="assets/shots/erp-phone.webp" alt="Packer's queue on a phone" loading="lazy"></a><figcaption>Packer's queue on a phone</figcaption></figure>
+          </div>
+        </article>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><h4>One shared data layer</h4><p>Orders, customers, bills, prices and production status are shared by both apps on one origin.</p></div>
+        <div class="fact"><h4>Backend in the browser</h4><p>The original server was shut down. A TypeScript mock layer (MSW) now answers about 120 API endpoints with the business rules.</p></div>
+        <div class="fact"><h4>AI assistant</h4><p>Read-only lookups in the browser plus a small serverless function (Gemini, Neon) for search and usage limits. <a href="https://github.com/lenatardis/ego_assistant" target="_blank" rel="noopener">Code</a></p></div>
+        <div class="fact"><h4>Ready to try</h4><p>Ukrainian and English, desktop and phone. Demo logins on the sign-in page; every visitor gets a private sandbox.</p></div>
+      </div>
     </div>
   </section>
 
-  <section>
+  <!-- Other commercial work -->
+  <section id="projects">
     <div class="wrap">
       <div class="section-head">
-        <h2>Commercial projects</h2>
-        <p>Frontends from client work, restored as working demos</p>
+        <h2>Other commercial projects</h2>
+        <p>Live sites, and working demos where the client's backend no longer exists</p>
       </div>
 
       <div class="grid">
-        <article class="card">
-          <a class="shot" href="https://lenatardis.github.io/ego_CRM_local/" target="_blank" rel="noopener">
-            <img src="assets/shots/ego-crm.webp" alt="Ego CRM order status page with AI assistant" loading="lazy">
-          </a>
-          <div class="body">
-            <p class="kicker">CRM · Bedding manufacturer</p>
-            <h3>Ego CRM</h3>
-            <p>Order management: customers, a price calculator for bedding sets, bills and online payment, Nova Poshta waybills, and an AI assistant that answers from the app's data.</p>
-            <div class="tags"><span>React 18</span><span>Redux Toolkit</span><span>React Router</span><span>i18next</span><span>MSW</span><span>TypeScript</span></div>
-            <div class="links">
-              <a href="https://lenatardis.github.io/ego_CRM_local/" target="_blank" rel="noopener">Live demo →</a>
-              <a href="https://github.com/lenatardis/ego_CRM_local" target="_blank" rel="noopener">Code</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="shot" href="https://lenatardis.github.io/ego_ERP_local/" target="_blank" rel="noopener">
-            <img src="assets/shots/ego-erp.webp" alt="Ego ERP production stages page" loading="lazy">
-          </a>
-          <div class="body">
-            <p class="kicker">ERP · Bedding manufacturer</p>
-            <h3>Ego ERP</h3>
-            <p>Admin panel with six roles: warehouse and fabric arrivals, catalogue and prices, production from cutting to packing, and accounting that matches payments to CRM orders.</p>
-            <div class="tags"><span>React 19</span><span>Vite</span><span>Redux Toolkit</span><span>MUI</span><span>i18next</span><span>MSW</span></div>
-            <div class="links">
-              <a href="https://lenatardis.github.io/ego_ERP_local/" target="_blank" rel="noopener">Live demo →</a>
-              <a href="https://github.com/lenatardis/ego_ERP_local" target="_blank" rel="noopener">Code</a>
-            </div>
-          </div>
-        </article>
-
-        <p class="pair-note">The CRM and ERP share one data layer: finish a production stage in the ERP and the order moves on in the CRM. The original backend was shut down, so both now run with a mocked API in the browser (~120 endpoints).</p>
-
         <article class="card">
           <a class="shot" href="https://lenatardis.github.io/nexxess_demo/" target="_blank" rel="noopener">
             <img src="assets/shots/nexxess.webp" alt="Nexxess client portal, trust process page" loading="lazy">
           </a>
           <div class="body">
-            <p class="kicker">Client portal · Trust marketplace</p>
+            <div class="head-row"><p class="kicker">Client portal · Trust marketplace</p><span class="badge">Demo</span></div>
             <h3>Nexxess Client Portal</h3>
             <p>Customers follow their trust setup stage by stage, buy service packages, view invoices (PDF generated in the browser) and files, and chat with their consultant. Two-step login and Google sign-in.</p>
             <div class="tags"><span>React 19</span><span>Redux Toolkit</span><span>MUI 6</span><span>react-hook-form</span><span>yup</span><span>SCSS modules</span><span>MSW</span></div>
@@ -203,7 +263,7 @@
             <img src="assets/shots/wallet.webp" alt="Crypto wallet Telegram Mini App main screen" loading="lazy">
           </a>
           <div class="body">
-            <p class="kicker">Telegram Mini App · Crypto</p>
+            <div class="head-row"><p class="kicker">Telegram Mini App · Crypto</p><span class="badge">Demo</span></div>
             <h3>Wallet Bot</h3>
             <p>A crypto wallet inside Telegram: balances, deposits with QR codes, withdrawals with 2FA, coin exchange and spot trading with market and limit orders. Browser version of the Mini App.</p>
             <div class="tags"><span>React 18</span><span>Redux Toolkit</span><span>React Router 7</span><span>SCSS modules</span><span>MUI</span><span>Vite</span><span>Vitest</span></div>
@@ -219,12 +279,12 @@
             <img src="assets/shots/fighton.webp" alt="FightON landing page hero" loading="lazy">
           </a>
           <div class="body">
-            <p class="kicker">Landing page · Telegram game</p>
+            <div class="head-row"><p class="kicker">Landing page · Telegram game</p><span class="badge live">Live site</span></div>
             <h3>FightON</h3>
             <p>Animated marketing landing for a Telegram game with a TON-based economy: scroll-driven scenes, character cards and an optimized SVG asset pipeline.</p>
             <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GSAP + ScrollTrigger</span><span>SVGO</span></div>
             <div class="links">
-              <a href="https://lenatardis.github.io/FightOn/" target="_blank" rel="noopener">Live site →</a>
+              <a href="https://lenatardis.github.io/FightOn/" target="_blank" rel="noopener">Open site →</a>
               <a href="https://github.com/lenatardis/FightOn" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
@@ -235,16 +295,53 @@
             <img src="assets/shots/karyer.webp" alt="Novosyniavskyi crushed stone plant website" loading="lazy">
           </a>
           <div class="body">
-            <p class="kicker">Corporate website · Production</p>
+            <div class="head-row"><p class="kicker">Corporate website · Production</p><span class="badge live">Live site</span></div>
             <h3>Novosyniavskyi Crushed Stone Plant</h3>
             <p>Website for a granite quarry: product catalogue of crushed stone and sand, delivery across Ukraine, a material calculator and certification pages.</p>
             <div class="tags"><span>HTML</span><span>SCSS</span><span>JavaScript</span><span>WordPress</span></div>
             <div class="links">
-              <a href="https://karyer.com.ua/" target="_blank" rel="noopener">Live site →</a>
+              <a href="https://karyer.com.ua/" target="_blank" rel="noopener">Open site →</a>
             </div>
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- Pet project -->
+  <section id="pet">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Pet project</h2>
+        <p>Full-stack, designed and built end to end</p>
+      </div>
+
+      <article class="card">
+        <div class="featured">
+          <a class="shot" href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">
+            <img src="assets/shots/warehouse.webp" alt="Warehouse Studio dashboard" loading="lazy">
+          </a>
+          <div class="body">
+            <div class="head-row"><p class="kicker">Full-stack · Pharmacy warehouse</p><span class="badge live">Live on Vercel</span></div>
+            <h3>Warehouse Studio</h3>
+            <p>Warehouse software for a pharmacy distributor: stock by cell and lot, expiry dates and cold chain, supplier receipts and payments, transfers between two warehouses, and an audit trail of every change.</p>
+            <ul class="points">
+              <li>Stock as an append-only ledger in Postgres transactions with row locks</li>
+              <li>FEFO picking and cold-chain rules enforced on the server</li>
+              <li>Catalogue checked against Ukraine's State Register of Medicines (about 14,600 records)</li>
+              <li>AI assistant: function calling over live data plus vector search</li>
+              <li>Unit, database and browser tests in CI; Ukrainian and English</li>
+            </ul>
+            <div class="tags">
+              <span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL (Neon)</span><span>Tailwind</span><span>Vitest</span><span>Playwright</span>
+            </div>
+            <div class="links">
+              <a href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">Live demo →</a>
+              <a href="https://github.com/lenatardis/warehouse-studio" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -253,7 +350,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Olena</span>
-    <span>Demo data in all projects is fictional.</span>
+    <span>Data in all demos is fictional.</span>
   </div>
 </footer>
 
