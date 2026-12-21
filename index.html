@@ -110,6 +110,7 @@
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
     footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+    footer .archive-link { color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
     @media (max-width: 960px) { .facts { grid-template-columns: repeat(2, 1fr); } }
@@ -238,6 +239,45 @@
     </div>
   </section>
 
+  <!-- Pet project -->
+  <section id="pet">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Pet project</h2>
+        <p>Full-stack, designed and built end to end</p>
+      </div>
+
+      <article class="card">
+        <div class="featured">
+          <div class="media">
+            <a class="shot" href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">
+            <img src="assets/shots/warehouse.webp" alt="Warehouse Studio dashboard" loading="lazy">
+          </a>
+          </div>
+          <div class="body">
+            <div class="head-row"><p class="kicker">Full-stack · Pharmacy warehouse</p><span class="badge live">Live on Vercel</span></div>
+            <h3>Warehouse Studio</h3>
+            <p>Warehouse software for a pharmacy distributor: stock by cell and lot, expiry dates and cold chain, supplier receipts and payments, transfers between two warehouses, and an audit trail of every change.</p>
+            <ul class="points">
+              <li>Stock as an append-only ledger in Postgres transactions with row locks</li>
+              <li>FEFO picking and cold-chain rules enforced on the server</li>
+              <li>Catalogue checked against Ukraine's State Register of Medicines (about 14,600 records)</li>
+              <li>AI assistant: function calling over live data plus vector search</li>
+              <li>Unit, database and browser tests in CI; Ukrainian and English</li>
+            </ul>
+            <div class="tags">
+              <span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL (Neon)</span><span>Tailwind</span><span>Vitest</span><span>Playwright</span>
+            </div>
+            <div class="links">
+              <a href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">Live demo →</a>
+              <a href="https://github.com/lenatardis/warehouse-studio" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- Other commercial work -->
   <section id="projects">
     <div class="wrap">
@@ -355,51 +395,12 @@
     </div>
   </section>
 
-  <!-- Pet project -->
-  <section id="pet">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Pet project</h2>
-        <p>Full-stack, designed and built end to end</p>
-      </div>
-
-      <article class="card">
-        <div class="featured">
-          <div class="media">
-            <a class="shot" href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">
-            <img src="assets/shots/warehouse.webp" alt="Warehouse Studio dashboard" loading="lazy">
-          </a>
-          </div>
-          <div class="body">
-            <div class="head-row"><p class="kicker">Full-stack · Pharmacy warehouse</p><span class="badge live">Live on Vercel</span></div>
-            <h3>Warehouse Studio</h3>
-            <p>Warehouse software for a pharmacy distributor: stock by cell and lot, expiry dates and cold chain, supplier receipts and payments, transfers between two warehouses, and an audit trail of every change.</p>
-            <ul class="points">
-              <li>Stock as an append-only ledger in Postgres transactions with row locks</li>
-              <li>FEFO picking and cold-chain rules enforced on the server</li>
-              <li>Catalogue checked against Ukraine's State Register of Medicines (about 14,600 records)</li>
-              <li>AI assistant: function calling over live data plus vector search</li>
-              <li>Unit, database and browser tests in CI; Ukrainian and English</li>
-            </ul>
-            <div class="tags">
-              <span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL (Neon)</span><span>Tailwind</span><span>Vitest</span><span>Playwright</span>
-            </div>
-            <div class="links">
-              <a href="https://warehousestudio.vercel.app/login" target="_blank" rel="noopener">Live demo →</a>
-              <a href="https://github.com/lenatardis/warehouse-studio" target="_blank" rel="noopener">Code</a>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
 </main>
 
 <footer>
   <div class="wrap">
     <span>© 2026 Olena</span>
-    <span>Data in all demos is fictional.</span>
+    <span>Data in all demos is fictional. · <a class="archive-link" href="https://lenatardis.github.io/l/" target="_blank" rel="noopener">Early work archive</a></span>
   </div>
 </footer>
 
